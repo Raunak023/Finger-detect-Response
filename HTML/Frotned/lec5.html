@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+<style>
+    div{
+    font-size: 30px;
+    }
+</style>
+<body>
+    <nav class="container">
+    <div style="text-align: center; background-color: aquamarine;">Payment Form</div>
+    <hr>
+    <h2>User Information</h2>
+   <p>Name:<input type="text" name="first" id="name" required placeholder="Enter your name"></p>
+   <fieldset>
+    <legend>Gender</legend>
+    <p>
+   Male:<input type="radio" name="gender" id="male" required>
+   Female:<input type="radio" name="gender" id="Female" required>
+</p>
+</fieldset>
+<p>Address:<textarea name="address" id="address"cols="30" rows="5" required placeholder="Enter yor address with state"> </textarea></p>
+<p>Email:<input type="email" name="mail" id="mail" required placeholder="xyz@gmail.com"></p>
+<p>Pin code:<input type="number" name="number" id="number"></p>
+<h2>Payment Information</h2>
+<p>Card type:
+<select name="card Type" id="card" required>
+<option value="">--Select a card type--</option>
+<option value="VISA"> Visa</option>
+<option value="Rupey">Rupey</option>
+<option value="Master Card">Master card</option>
+</select>
+</p>
+<p>Card Number:<input type="number" name="number" id="no" required></p>
+<p>Expiary date:<input type="date" name="date" id="da" required></p>
+<p>CVV<input type="password" name="pass" id="pass" required></p>
+<input type="submit"value="PAY NOW">
+</nav>
+</body>
+</html>

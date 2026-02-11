@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Here's your notes</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon/raunak logo/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon/raunak logo/android-chrome-512x512.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon/raunak logo/apple-touch-icon.png">
+<link rel="manifest" href="/icon/raunak logo/favicon-16x16.png">
+<link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> 
+<link rel="stylesheet" href="project.css">
+
+</head>
+<body>
+    <header>
+        <h1>Welcome! Glad to have you here </h1>
+        By Raunak kumar
+    </header>
+    <nav>  
+        <a href="#"Home> Home</a>
+        <a href="#"Home> Contact Us</a>
+        <a href="#"Home> About</a>
+        <a href="#"Home>Notes</a>
+        <a href="#"Home>Suggestion</a>
+        <a  href="#"class="kesh"Home>Login/Signup</a>
+    </nav>
+    <hr>
+    <main>
+     <section class="first">
+        <h2  class="lucky"style="font-size: 30px; position: relative; bottom: 5px;"><span>Images</span></h2>
+          <!--By Css gradiant generator on google -->
+        <!-- Flickity HTML in it -->
+        <div class="carousel"
+        data-flickity='{ "wrapAround": true }'>
+        <div class="carousel-cell"> <img id="nice"src="image/Dog.jpg" alt="envalid" width="30%" height="255px" ></div>
+        <div class="carousel-cell">  <img id="nice" src="image/download.jpg" alt="envalid" width="30%" height="255px" ></div>
+        <div class="carousel-cell"><img  id="nice"src="image/image.jpg.jpg" alt="envalid" width="30%" height="255px" ></div>
+        <div class="carousel-cell"><img id="nice" src="image/WhatsApp Image 2024-05-04 at 11.09.33_0031a887.jpg" width="30%" height="255px"></div>
+        <div class="carousel-cell"><img id="nice" src="image/WhatsApp Image 2024-05-04 at 11.09.32_67e0f68a.jpg" width="30%" height="255px"></div>
+        </div>  
+         </section>
+         
+         <section class="radha">
+            <h2 class="riya" style="font-size: 30px; position: relative; bottom: 5px; top: 10px;"><span>Videos</span></h2>
+            <video  id="nice1"src="video/just.mp4" width="45%" height="350px"controls></video>
+            <video id="nice1"src="video/video no.03.mp4" width="45%" height="350px" controls></video>
+        </section>
+        <hr>
+        <section>
+       <h2 class="niya" style="font-size: 40px; color: black; padding: 15px;"><span> About our website</span></h2>
+       <p class="ok">Hi, I'm Raunak Kumar, a passionate Web Developer and a B.Tech (CSE) student at Maharishi Markandeshwar (Deemed to be) University. I thrive on creating innovative and efficient web solutions that enhance user experiences. With a strong foundation in front-end and back-end technologies, I love turning ideas into functional and visually appealing applications. Beyond web development, I have experience in building and deploying data-driven applications, Android apps, and cloud-based solutions. I am always eager to learn new technologies and collaborate on projects that push the boundaries of innovation. Let's connect and create something amazing together!</p>
+       </section>
+       <hr>
+       <section>
+           <h2 class="siya" style="font-size: 40px; color: black; padding: 15px; text-align: center;"><span>About Author</span></h2>
+           <img id="final" src="image/image.jpg.jpg" width="20%" height="200px">
+           <div style="text-align: center; color: brown; font-size: 20px;">Raunak Kumar</div>
+           <section class="siya">
+           <a id="ij" href="https://www.facebook.com/profile.php?id=100014084650762&mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-square fa-lg yt-facebook"></i>Facebook</a>
+           <a id="ij" href="https://www.youtube.com/@raunak_shrivastav02" target="_blank"> <i class="fab fa-youtube  fa-lg yt-handle"></i>Youtube</a>
+           <a id="ij" href="https://www.linkedin.com/in/raunak-kumar-819785271?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin  fa-lg yt-linkedin"></i>Linkedin</a>
+           </section>
+           <p class="wait">To work with an organization where can learn new skills and increase my abilities for the organizational goals as well as myself.</p>
+           </section>
+           </main>
+           <footer>
+               <a id="qwe" href="#">FAQ</a>
+               <a id="qwe" href="#">Contact</a>
+               <a id="qwe" href="#">Privacy policy</a>
+               <a id="qwe" href="#">Refund Policy</a>
+               <a id="qwe" href="#">Copy Right</a>
+           </footer>
+           <!--Java script-->
+           <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
+           
+           <script>
+               document.addEventListener('DOMContentLoaded', function() {
+                   var flkty = new Flickity('.carousel', {
+                       // Your options here
+                       wrapAround: true
+                   });
+               });
+           </script>
+           </body>
+</html>

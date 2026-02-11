@@ -1,0 +1,47 @@
+p{
+    color: green;
+}
+a{
+    color: rgb(0, 255, 51);
+}
+li{
+    list-style-type: square;   <!--it will change the shape of ul tag
+} 
+li em{
+    color: blueviolet;
+}
+h1+p{
+    font-size: larger;   <!--h1 ke baad  p  tag ko font size increases kr dega -->
+}
+.raunak{
+    color: chartreuse  <!-- by adding class name it will change the color for particlar word-->
+}
+  a:hover{
+    color: blue;
+  }               <!-- by using hover when we move mouse of given link it will change the color-->
+    
+
+.rrr{
+    background-color: cadetblue;
+}
+#rau{                <!-- ye kaam aap class se kar sakte h-->
+    color: blanchedalmond;
+    background-color: cadetblue;
+}
+#raunak{
+    color: brown;
+    background-color: blue;
+    background-image: initial;
+}
+li[class]{     <!--Ese keval class vala me modification hoga-->
+font-size: xx-large;
+}
+li[class="a b"]{  <!-- ese keval a b vala modification hoga-->
+    background-color: navy;
+}
+li[class~="a"]{   <!-- ese jisme jisme a class use huaa hai use change karega-->
+    color: brown;
+}
+*{                 <!-- by this keyboard we can select all the section to change anything-->
+    list-style-type: none;
+}

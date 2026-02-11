@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>specificity</title>
+    <link rel="stylesheet" href="specificity4.css">
+    <style>
+        .fev{
+            color: red;
+            font-weight: bold;
+        }
+        ul #summerdrink li{
+            color: black;
+            font-size: 12px;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <ul id="summerdrink">
+        <li>Mountain dew</li>
+        <li>Appy fizz</li>
+        <li>Jerru</li>
+        <li class="fev">coco cola</li>
+    </ul>
+
+    <!--Inheratance-->
+    <style>
+        body{
+            color: blue;
+        }
+        .one a{
+            color:inherit
+        }
+        .two a{
+            color:initial
+        }
+        .three a{
+            color:chartreuse
+        }
+    </style>
+    <ul>
+        <li>Default<a href="">link</a>color</li>
+        <li class="one">Inhariated<a href="">link</a>color</li>
+        <li class="two">Initial<a href="">link</a>color</li>
+        <li class="three">unset<a href="">link</a>color</li>
+    </ul>
+    <style>
+        .new{
+            color: blue !important;  <!--incline inportant hai lekin jab inportant lag jaye to yehi show karega-->
+        }
+    </style>
+
+    <p class="new" style="color: chartreuse;">THIS IS RAUNAK KUMAR SHRIVASTAVA</p>
+
+    <!--Overflow-->
+
+    <style>
+        box{
+            border: 2px solid rgb(3, 3, 3);
+            width: 200px;
+            height: 300px;
+        }
+    </style>
+
+   <div class="box">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sequi repellat facere eos dolor, nesciunt perspiciatis delectus voluptatem aliquam! Porro minus sed ad provident debitis sunt expedita eligendi natus asperiores id. Sequi repellat facere eos dolor, nesciunt perspiciatis delectus voluptatem aliquam! Porro minus sed ad provident debitis sunt expedita eligendi natus asperiores id.</div>
+
+   <style>
+    .raskle{
+        border: 3px;
+        font-size: 200%;
+        width: 20px;
+        overflow: hidden;
+        overflow: scroll;
+        
+    }
+   </style>
+   <p class="raskle">Content</p>
+   <!--by "overfolw hidden" it will set the in fix away-->
+  
+</body>
+</html>

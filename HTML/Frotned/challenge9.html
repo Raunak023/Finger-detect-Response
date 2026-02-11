@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .raunak{
+            display: grid;
+            grid-gap: 20px;
+            grid-template-columns: 200px 200px 200px;
+        grid-template-rows: 200px 200px 200px;
+            
+        }
+        .seem{
+            background-color: yellow;
+            border-radius: 2px;
+            text-align: left;
+        }
+
+        .item0{
+           grid-row-start: 1;
+           grid-row-end: 10;
+         
+        }
+        .item1{
+            grid-column-start: 2;
+            grid-column-end: 4;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="raunak">
+        <div class="seem item0">nav</div>
+        <div class="seem item1">Header</div>
+        <div class="seem item2">Article</div>
+        <div class="seem item3">Footer</div>
+        <div class="seem item4">ads</div>
+    </div>
+</body>
+</html>

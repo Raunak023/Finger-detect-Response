@@ -1,0 +1,203 @@
+
+*{
+    box-sizing: border-box;
+    margin: 0px;
+}
+header{
+    padding: 20px;
+    text-align: center;
+    background-color: cornsilk;
+    
+   
+}
+h1{
+    font-size: 40px;
+    color: red;
+    background-attachment: fixed;
+}
+nav{
+    display: flex;
+    background-color: black;
+    overflow: hidden;
+
+}
+nav a{
+    display: block;
+    padding: 14px 20px;
+    text-decoration: none;
+    padding: 14px 20px;
+    float: left;
+    color: white;
+}
+nav a:hover{
+    color: red;
+    background-color: white;
+}
+.first{
+    padding-top: 10px;
+    padding: 15px 20px;
+}
+#nice{
+    margin-right: 5px;
+    margin-top: 12px;
+    border: 2px solid black;
+    border-width: 2px;
+}
+.radha{
+    padding-top: 20px;
+    padding: 21px 20px;
+}
+#nice1{
+    margin-right: 40px;
+    margin-top: 20px;
+    border: 2px solid black;
+    border-width: 2px;
+}
+.ok{
+    font-family: 'Times New Roman', Times, serif;
+    padding: 15px;
+    position: relative;
+    bottom: 20px;
+    font-size: 18px;
+}
+#final{
+    position: relative;
+    left: 450px;
+    clip-path: circle(50% at 50% 50%);
+    width: 30%;
+    height: 20%;
+    
+}
+.wait{
+    text-align: center;
+    font-size: 20px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin-top: 20px;
+
+}
+footer {
+    background-color: aqua;
+    text-align: center; 
+    overflow: hidden;
+    margin: 13px;
+}
+
+footer a {
+    text-decoration: none;
+    padding: 14px 20px;
+    display: inline-block; 
+    color: indigo;
+    margin: 0 10px; 
+}
+
+#qwe:hover{
+    color: red;
+}
+.siya{
+    text-align: center;
+}
+.siya a{
+    padding: 23px;
+    text-decoration: none;
+    color: red;
+}
+.siya a:hover{
+    color: black;
+  
+}
+nav a.kesh{
+    margin-left: auto;
+}
+.lucky span{
+    background: rgb(2,0,36);
+    background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(242,193,10,1) 35%, rgba(0,212,255,1) 100%);
+    padding: 5px 23px;
+    border-radius: 20px;
+}
+.lucky{
+    text-align: center;
+}
+.riya span{
+    background: rgb(2,0,36);
+    background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(242,193,10,1) 35%, rgba(0,212,255,1) 100%);
+    padding: 5px 23px;
+    border-radius: 20px;
+}
+.riya{
+    text-align: center;
+}
+.siya span{
+    background: rgb(9,3,36);
+    background: linear-gradient(90deg, rgba(7,0,36,1) 0%, rgba(242,193,10,1) 35%, rgba(0,212,255,1) 100%);
+    padding: 5px 23px;
+    border-radius: 20px;
+}
+.siya{
+    text-align: center;
+    margin-top: 16px;
+}
+.niya span{
+    background: rgb(9,3,36);
+    background: linear-gradient(90deg, rgba(7,0,36,1) 0%, rgba(242,193,10,1) 35%, rgba(0,212,255,1) 100%);
+    padding: 5px 23px;
+    border-radius: 20px;
+}
+.niya{
+    text-align: center;
+}
+
+* { box-sizing: border-box; }
+
+body { font-family: sans-serif; }
+
+
+.carousel-cell {
+  width: 66%;
+  margin-right: 10px;
+ border-radius: 5px;
+
+}
+#ij{
+  background-color: rgb(125 1251 125/25%);
+  padding: 10px 15px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin: 5px 10px;
+
+}
+#ij a{
+    font-size: 1.25em;
+}
+#ij  i{
+    margin: 6px;
+}
+.yt-handle{
+    color: #FF0000;
+}
+.yt-facebook{
+    color: blue;
+}
+.yt-linkedin{
+    color: blue;
+}
+
+@media screen and (max-width: 600px){
+nav{
+    flex-direction: column;
+}
+@media screen and (max-width: 600px) {
+    nav {
+        flex-direction: column;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    #final {
+        width: 80%;
+    }
+}
+}    
+
+
+
+    

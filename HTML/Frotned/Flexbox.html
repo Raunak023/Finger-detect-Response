@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 20px;
+        padding: 0 20px 30px 0;
+        line-height: 1.4;
+    }
+    .flex-item{
+        width: 75%;
+        height: 75%;
+        background-color: aquamarine;
+        border: 2px solid floralwhite;
+        text-align: center;
+        font-size: 2em;
+        color: azure;
+        font-weight: bold;
+        line-height: 1.4;
+    }
+    #flex-item-1{
+        background-color: chartreuse;
+    }
+    #flex-item-2{
+        background-color: rgb(221, 64, 16);
+    }
+    #flex-item-3{
+        background-color: rgb(21, 228, 190);
+    }
+    #flex-item-4{
+        background-color: rgb(88, 15, 246);
+    }
+    #flex-item-5{
+        background-color: rgb(232, 10, 36);
+    }
+    .flex-container{
+        display: flex;
+        border: 2px solid slateblue;
+        /* align-content: center;
+        flex-direction: row; 
+        flex-direction: row-reverse;  */
+        /* flex-wrap: nowrap; */
+        align-content: stretch;
+        <!--display flex se jis side se aapko rakhna hai vaise box rakh sakte ho flex-direction: row-reverse;/colom-reverse-->
+        <!--flex-wrap:nowrap matlb box resize hone lagegi according to the screen-->
+    }
+   
+</style>
+<body>
+    <div class="flex-container">
+        <div class="flex-item" id="flex-item-1">1</div>
+        <div class="flex-item" id="flex-item-2">2</div>
+        <div class="flex-item" id="flex-item-3">3</div>
+        <div class="flex-item" id="flex-item-4">4</div>
+        <div class="flex-item" id="flex-item-5">5</div>
+        <div class="flex-item" id="flex-item-6">6</div>
+        <div class="flex-item" id="flex-item-7">7</div>
+        <div class="flex-item" id="flex-item-8">8</div>
+        <div class="flex-item" id="flex-item-9">9</div>
+        <div class="flex-item" id="flex-item-10">10</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+body {
+    background: black;
+    padding-top: 5em;
+    display: flex;
+    justify-content: center;
+}
+
+/* DEMO-SPECIFIC STYLES */
+.typewriter h1 {
+    color:white;
+    font-family: monospace;
+    overflow: hidden; /* Ensures the content is not revealed until the animation */
+    white-space: nowrap; /* Keeps the content on a single line */
+    margin: 0 auto; /* Gives that scrolling effect as the typing happens */
+    letter-spacing: .15em; /* Adjust as needed */
+    animation: typing 6s steps(90, end) infinite; /* Change to repeat infinitely */
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    background-color: rgb(0, 0, 0);
+    border: 5px solid rgb(10, 9, 9);
+    border-radius: 10px;
+    padding: 10px 15px;
+}
+
+/* The typing effect */
+@keyframes typing {
+    from { width: 0 }
+    90% { width: 45% } /* Adjust to stop animation before reaching full width */
+    to { width: 100% }
+}

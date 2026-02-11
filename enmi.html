@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gesture Controlled Particle System</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: Arial, sans-serif;
+    
+}
+
+#canvas-container {
+    position: absolute;
+    inset: 0;
+}
+#video {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 160px;
+    height: 120px;
+    border: 2px solid #444;
+    transform: scaleX(-1);
+    opacity: 0.7;
+    z-index: 10;
+}
+#info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: #aaa;
+    z-index: 10;
+}
+#title {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #ffffff;
+    z-index: 20;
+    pointer-events: none;
+
+    /* Glow effect */
+    text-shadow:
+        0 0 10px rgba(255,255,255,0.6),
+        0 0 20px rgba(0,150,255,0.6),
+        0 0 40px rgba(0,150,255,0.8);
+
+    /* Animation */
+    animation: floatGlow 3s ease-in-out infinite;
+}
+
+@keyframes floatGlow {
+    0% {
+        transform: translateY(0px);
+        text-shadow:
+            0 0 10px rgba(255,255,255,0.6),
+            0 0 20px rgba(0,150,255,0.6),
+            0 0 40px rgba(0,150,255,0.8);
+    }
+    50% {
+        transform: translateY(-10px);
+        text-shadow:
+            0 0 20px rgba(255,255,255,0.9),
+            0 0 40px rgba(0,150,255,1),
+            0 0 60px rgba(0,150,255,1);
+    }
+    100% {
+        transform: translateY(0px);
+        text-shadow:
+            0 0 10px rgba(255,255,255,0.6),
+            0 0 20px rgba(0,150,255,0.6),
+            0 0 40px rgba(0,150,255,0.8);
+    }
+}
+
+</style>
+</head>
+
+<body>
+<div id="info">
+1 ❤️ Heart | 2 🪐 Saturn | 3 🌸 Flower | 4 ⚪ Sphere | 5 ⭐ Star | 🤏 Pinch = Explode
+</div>
+
+<video id="video" autoplay muted playsinline></video>
+<div id="canvas-container"></div>
+
+<!-- LIBRARIES -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+<script>
+// ================= THREE.JS =================
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, innerWidth/innerHeight, 0.1, 1000);
+camera.position.z = 30;
+
+const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true });
+renderer.setSize(innerWidth, innerHeight);
+document.getElementById("canvas-container").appendChild(renderer.domElement);
+
+// ================= PARTICLES =================
+const COUNT = 12000;
+const geometry = new THREE.BufferGeometry();
+
+const basePos = new Float32Array(COUNT * 3);
+const drawPos = new Float32Array(COUNT * 3);
+
+for (let i=0;i<COUNT*3;i++) {
+    basePos[i] = (Math.random()-0.5) * 40;
+    drawPos[i] = basePos[i];
+}
+
+geometry.setAttribute("position", new THREE.BufferAttribute(drawPos, 3));
+
+const material = new THREE.PointsMaterial({
+    size: 0.15,
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.85
+});
+
+const particles = new THREE.Points(geometry, material);
+scene.add(particles);
+
+// ================= SHAPES =================
+function sphere() {
+    let u=Math.random(), v=Math.random();
+    let t=2*Math.PI*u, p=Math.acos(2*v-1), r=10;
+    return {
+        x:r*Math.sin(p)*Math.cos(t),
+        y:r*Math.sin(p)*Math.sin(t),
+        z:r*Math.cos(p)
+    };
+}
+
+function heart() {
+    let t=Math.random()*Math.PI*2;
+    return {
+        x:16*Math.pow(Math.sin(t),3)*0.6,
+        y:(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*0.6,
+        z:(Math.random()-0.5)*4
+    };
+}
+
+function saturn() {
+    if (Math.random() < 0.4) return sphere();
+    let a=Math.random()*Math.PI*2, r=10+Math.random()*6;
+    return { x:r*Math.cos(a), y:(Math.random()-0.5)*0.5, z:r*Math.sin(a) };
+}
+
+function flower() {
+    let a=Math.random()*Math.PI*2, p=Math.random()*Math.PI;
+    let r=10+Math.sin(a*5)*4;
+    return {
+        x:r*Math.sin(p)*Math.cos(a),
+        y:r*Math.sin(p)*Math.sin(a),
+        z:r*Math.cos(p)
+    };
+}
+
+function star() {
+    let a=Math.random()*Math.PI*2;
+    let r = Math.random() < 0.5 ? 6 : 12;
+    return {
+        x:r*Math.cos(a),
+        y:r*Math.sin(a),
+        z:(Math.random()-0.5)*6
+    };
+}
+
+function setShape(fn) {
+    for (let i=0;i<COUNT;i++) {
+        const p = fn();
+        basePos[i*3] = p.x;
+        basePos[i*3+1] = p.y;
+        basePos[i*3+2] = p.z;
+    }
+}
+setShape(sphere);
+
+// ================= HAND TRACKING =================
+const video = document.getElementById("video");
+
+let expansion = 0;
+let lastF = -1, stableF = -1, stableFrames = 0;
+const REQUIRED = 8;
+
+// Finger count INCLUDING THUMB
+function countFingers(lm) {
+    let fingers = 0;
+
+    // Thumb (right hand assumption)
+    if (lm[4].x < lm[3].x) fingers++;
+
+    // Other fingers
+    if (lm[8].y < lm[6].y) fingers++;
+    if (lm[12].y < lm[10].y) fingers++;
+    if (lm[16].y < lm[14].y) fingers++;
+    if (lm[20].y < lm[18].y) fingers++;
+
+    return fingers;
+}
+
+const hands = new Hands({
+    locateFile: file =>
+        `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+});
+
+hands.setOptions({
+    maxNumHands: 1,
+    modelComplexity: 1,
+    minDetectionConfidence: 0.6,
+    minTrackingConfidence: 0.6
+});
+
+hands.onResults(res => {
+
+    if (!res.multiHandLandmarks || res.multiHandLandmarks.length === 0) {
+        lastF = -1;
+        stableF = -1;
+        stableFrames = 0;
+        expansion *= 0.9;
+        return;
+    }
+
+    const lm = res.multiHandLandmarks[0];
+
+    // Pinch explode
+    const d = Math.hypot(
+        lm[4].x - lm[8].x,
+        lm[4].y - lm[8].y
+    );
+    expansion = THREE.MathUtils.lerp(expansion, d * 10, 0.1);
+
+    // Finger count
+    const f = countFingers(lm);
+
+    if (f === lastF) stableFrames++;
+    else {
+        stableFrames = 0;
+        lastF = f;
+    }
+
+    if (stableFrames === REQUIRED && stableF !== f) {
+        stableF = f;
+        if (f === 1) setShape(heart);
+        else if (f === 2) setShape(saturn);
+        else if (f === 3) setShape(flower);
+        else if (f === 4) setShape(sphere);
+        else if (f === 5) setShape(star);
+    }
+});
+
+const cam = new Camera(video, {
+    onFrame: async () => await hands.send({ image: video }),
+    width: 640,
+    height: 480
+});
+cam.start();
+
+// ================= ANIMATION =================
+function animate() {
+    requestAnimationFrame(animate);
+
+    particles.rotation.y += 0.002;
+
+    for (let i=0;i<COUNT;i++) {
+        const i3 = i * 3;
+        drawPos[i3]   = basePos[i3]   * (1 + expansion);
+        drawPos[i3+1] = basePos[i3+1] * (1 + expansion);
+        drawPos[i3+2] = basePos[i3+2] * (1 + expansion);
+    }
+
+    geometry.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener("resize", () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+
+
+</body>
+<div id="title">
+    Raunak Kumar ✨
+</div>
+
+</html>

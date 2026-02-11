@@ -1,0 +1,23 @@
+body{
+    padding: 20px;
+    margin: 19px;
+    border: 3px solid cadetblue;
+    border-radius: 2px;
+}
+h1{
+    text-align: center;
+    text-shadow: 2px 1px red;
+    background-color: aqua;
+    border:2px solid beige;
+    margin: 20px;
+    padding: 19px;
+    height: 80px;
+}
+div{
+    background-color: antiquewhite;
+    border: 4px solid bisque;
+    border-radius: 2px;
+    margin: 20px;
+    padding: 19px;
+
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation </title>
+</head>
+<body>
+    <ul>
+        <li>First Element</li>
+        <li>Second element</li>
+        <li>Third Element</li>
+    </ul>
+    <table>
+        <tr>
+            <td>One</td>
+            <td>Two</td>
+        </tr>
+        <tr>
+            <td style="background-color: blue; border-radius: 4px ;">Three</td>
+            <td>Four</td>
+        </tr>
+    </table>
+    <button id="clickbtn" onclick=" alert('Heyy Raunak Whats up')"> click Here</button>  
+    <script>
+        //Root Node
+        console.log(document.documentElement)
+        console.log(document.body)
+        console.log(document.head)
+
+        //Children
+        console.log(document.body.childNodes)
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+h3{
+    column-rule-color: blue;
+}
+h1{
+    color: brown;
+}
+table,tr,th,td{
+border: 2px solid magenta;
+border-collapse: collapse; <!-- BY using collapse it will show in a single border table-->
+padding: 10px;
+}
+th{
+    background-color: aqua;
+}
+td{
+    background-color: cadetblue;
+}

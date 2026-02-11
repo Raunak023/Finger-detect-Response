@@ -1,0 +1,12 @@
+button{
+    padding: 3px 10px;
+    display: inline-block;
+    cursor: pointer;
+    background-color: aliceblue;
+    border: 2px solid rebeccapurple;
+    border-radius: 2px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+}
